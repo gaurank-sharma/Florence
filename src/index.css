@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.custom-scrollbar::-webkit-scrollbar {
+    height: 4px; /* Adjust scrollbar thickness */
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #393535; /* Dark background */
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #b0adad; /* White scrollbar */
+    border-radius: 10px;
+
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cccccc; /* Lighter shade on hover */
+  }
+  
+
+  html, body {
+  @apply font-body;
+  background-color: #100F0D;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+/* ---- Florence design utilities ---- */
+.fl-eyebrow {
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.fl-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192,160,98,0.9), transparent);
+}
+
+.fl-thumb-active {
+  outline: 2px solid #C0A062;
+  outline-offset: -2px;
+}
+
+/* subtle grain / vignette helpers */
+.fl-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 120% at 50% 30%, transparent 45%, rgba(0,0,0,0.55) 100%);
+}
+
+.fl-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fl-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* expanding works panels */
+.fl-panel {
+  transition: flex-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
